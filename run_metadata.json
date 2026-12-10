@@ -1,0 +1,72 @@
+{
+  "source_file": "regex3(4).csv",
+  "source_sha256": "ae7d61d44e596516548e6796fba0a22185b61c4a22210ba7ccc3f77c360a9673",
+  "rows": 432,
+  "label_counts": {
+    "1": 129,
+    "0": 303
+  },
+  "candidate_generation_independent_of_labels": true,
+  "labels_joined_only_after_testing": true,
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "implementation": "CPython",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "cpu_count": 3,
+  "regex_engine": "CPython standard-library re",
+  "matching_operation": "re.Pattern.search",
+  "candidate_generation": "CPython re._parser AST repeat-node heuristic; up to 4 representative samples for each of the first 3 repeat nodes (up to 12 unit candidates per pattern); fixed suffix order !, newline, #, ~, NUL; first unit/suffix returning re.search == None at repeat_count 8 selected.",
+  "lengths": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    48,
+    64
+  ],
+  "per_match_wall_timeout_seconds": 0.5,
+  "slow_screen_cutoff_seconds": 0.05,
+  "interpretation": "0.05 s is an operational screening cutoff only. Timeout is censored at 0.5 s. Neither proves exponential complexity. No slowdown in tested strings does not prove safety.",
+  "uniformity": "The same algorithm was applied to all 432 patterns without consulting the Label. Up to four AST-derived units for each of the first three repeat nodes (up to 12 candidate units) were considered for every pattern. No positive-only seeds or hand corrections were used.",
+  "limitations": [
+    "Heuristic input generation is not exhaustive fuzzing.",
+    "Patterns without AST repeat-node candidates were not dynamically exercised.",
+    "Only a bounded set of representative units, suffixes and lengths were examined.",
+    "Runtime observations alone do not establish asymptotic exponential complexity."
+  ],
+  "status_counts": {
+    "CASE_TIMEOUT": 15,
+    "SLOW_BEHAVIOR_OBSERVED": 112,
+    "CASE_TIMEOUT_AT_SEED_LENGTH": 2,
+    "NO_REPEAT_NODE_CANDIDATE": 114,
+    "NO_FAILING_INPUT_CANDIDATE": 53,
+    "NO_CLEAR_SLOWDOWN_WITHIN_TESTED_RANGE": 136
+  },
+  "posthoc_label_by_status": {
+    "1": {
+      "CASE_TIMEOUT": 15,
+      "SLOW_BEHAVIOR_OBSERVED": 112,
+      "CASE_TIMEOUT_AT_SEED_LENGTH": 2
+    },
+    "0": {
+      "NO_REPEAT_NODE_CANDIDATE": 114,
+      "NO_FAILING_INPUT_CANDIDATE": 53,
+      "NO_CLEAR_SLOWDOWN_WITHIN_TESTED_RANGE": 136
+    }
+  },
+  "test_case_count": 2411,
+  "outputs": [
+    "regex3_4_uniform_pattern_summary.csv",
+    "regex3_4_uniform_case_log.csv",
+    "regex3_4_uniform_candidates.csv"
+  ],
+  "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+  "visible_memory_total_mb": 5948.2,
+  "python_version": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "unique_patterns": 432,
+  "duplicate_pattern_count": 0,
+  "python_re_compile_errors": 0,
+  "tested_positive_outcomes_note": "Post-hoc comparison shows all 129 originally positive-labeled patterns either completed at >=0.05 s under at least one label-blind candidate or hit the 0.5 s wall timeout. This supports the original labels empirically but is not a formal proof of exponential complexity."
+}
